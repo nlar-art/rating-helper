@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Rating Helper" />
+  <title>Rating Helper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-tap-highlight-color: transparent; }
+    body {
+      background: #0f0d0a;
+      color: #e8e0d4;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      min-height: 100vh;
+      padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+    }
+    .container { max-width: 640px; margin: 0 auto; padding: 32px 20px 60px; }
+
+    /* Mode toggle */
+    .mode-toggle { display: flex; border: 1px solid #2a2418; border-radius: 8px; overflow: hidden; width: fit-content; margin-bottom: 28px; }
+    .mode-btn { padding: 10px 24px; border: none; background: transparent; color: #6b5d4a; font-size: 13px; letter-spacing: 1px; cursor: pointer; font-family: 'DM Mono', monospace; font-weight: 300; transition: all 0.15s; }
+    .mode-btn.active { background: #c9a96e; color: #0f0d0a; font-weight: 500; }
+
+    /* Header */
+    .header { margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid #2a2418; }
+    .header-label { font-size: 10px; letter-spacing: 4px; color: #6b5d4a; text-transform: uppercase; font-family: 'DM Mono', monospace; margin-bottom: 10px; }
+    .header h1 { font-family: 'Instrument Serif', serif; font-size: 38px; font-weight: 400; font-style: italic; color: #f0e8da; letter-spacing: -0.5px; line-height: 1; margin-bottom: 6px; }
+    .header p { font-size: 14px; color: #6b5d4a; font-style: italic; }
+
+    /* Inputs */
+    .inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+    .input-label { font-size: 10px; letter-spacing: 3px; color: #6b5d4a; text-transform: uppercase; font-family: 'DM Mono', monospace; margin-bottom: 8px; }
+    input[type="text"] { width: 100%; background: #1a1612; border: 1px solid #2a2418; border-radius: 6px; padding: 10px 14px; color: #e8e0d4; font-size: 15px; font-family: 'Cormorant Garamond', serif; outline: none; -webkit-appearance: none; }
+    input[type="text"]:focus { border-color: #c9a96e; }
+
+    /* References */
+    .ref-toggle { background: none; border: 1px solid #2a2418; border-radius: 6px; padding: 8px 16px; color: #6b5d4a; font-size: 11px; letter-spacing: 2px; cursor: pointer; font-family: 'DM Mono', monospace; text-transform: uppercase; margin-bottom: 24px; }
+    .ref-list { border: 1px solid #2a2418; border-radius: 8px; overflow: hidden; margin-bottom: 24px; }
+    .ref-row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: #13110e; border-bottom: 1px solid #1f1c18; }
+    .ref-row:last-child { border-bottom: none; }
+    .ref-name { font-size: 13px; color: #e8e0d4; }
+    .ref-artist { font-size: 11px; color: #6b5d4a; font-style: italic; margin-top: 2px; }
+    .ref-rating { font-family: 'DM Mono', monospace; font-size: 18px; margin-left: auto; }
+
+    /* Axes */
+    .axes { display: flex; flex-direction: column; gap: 32px; }
+    .axis-header { margin-bottom: 12px; }
+    .axis-meta { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+    .axis-num { font-family: 'DM Mono', monospace; font-size: 10px; color: #4a3f30; letter-spacing: 2px; }
+    .axis-title { font-family: 'Instrument Serif', serif; font-size: 22px; font-weight: 400; color: #f0e8da; }
+    .axis-score-badge { margin-left: auto; font-family: 'DM Mono', monospace; font-size: 14px; }
+    .axis-desc { font-size: 13px; color: #6b5d4a; font-style: italic; line-height: 1.5; }
+    .options { display: flex; flex-direction: column; gap: 6px; }
+    .option { display: flex; align-items: center; gap: 14px; padding: 13px 16px; border-radius: 8px; border: 1px solid #2a2418; background: transparent; cursor: pointer; transition: all 0.15s; -webkit-tap-highlight-color: transparent; }
+    .option.selected { background: #1a1612; }
+    .option:active { opacity: 0.8; }
+    .opt-score { font-family: 'DM Mono', monospace; font-size: 13px; min-width: 24px; color: #4a3f30; font-weight: 300; }
+    .option.selected .opt-score { font-weight: 500; }
+    .opt-text { font-size: 13px; color: #8a7a68; line-height: 1.4; text-align: left; }
+    .option.selected .opt-text { color: #e8e0d4; font-style: italic; }
+
+    /* Result */
+    .result { margin-top: 48px; padding: 32px 24px; border-radius: 12px; background: #13110e; text-align: center; }
+    .result-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 3px; color: #6b5d4a; text-transform: uppercase; margin-bottom: 16px; }
+    .result-number { font-family: 'Instrument Serif', serif; font-size: 96px; font-weight: 400; line-height: 1; margin-bottom: 12px; }
+    .result-text { font-size: 16px; color: #c9a96e; font-style: italic; margin-bottom: 12px; }
+    .result-threshold { font-size: 12px; font-family: 'DM Mono', monospace; letter-spacing: 1px; margin-bottom: 28px; }
+    .breakdown { display: grid; gap: 8px; margin-bottom: 28px; }
+    .breakdown-item { background: #0f0d0a; border-radius: 6px; padding: 10px 8px; }
+    .breakdown-name { font-size: 9px; letter-spacing: 2px; color: #4a3f30; text-transform: uppercase; font-family: 'DM Mono', monospace; margin-bottom: 4px; }
+    .breakdown-val { font-size: 20px; font-family: 'DM Mono', monospace; }
+    .reset-btn { background: none; border: 1px solid #2a2418; border-radius: 6px; padding: 12px 28px; color: #6b5d4a; font-size: 11px; letter-spacing: 2px; cursor: pointer; font-family: 'DM Mono', monospace; text-transform: uppercase; }
+
+    .footer { margin-top: 40px; font-size: 10px; color: #2a2418; letter-spacing: 2px; text-transform: uppercase; text-align: center; font-family: 'DM Mono', monospace; line-height: 1.6; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-label">AOTY · Rating Helper</div>
+    <h1>¿Cuánto te ha gustado?</h1>
+    <p>Cuatro ejes. Una nota honesta.</p>
+  </div>
+
+  <div class="mode-toggle">
+    <button class="mode-btn active" id="btn-album" onclick="switchMode('album')">💿  Disco</button>
+    <button class="mode-btn" id="btn-song" onclick="switchMode('song')">🎵  Canción</button>
+  </div>
+
+  <div class="inputs">
+    <div>
+      <div class="input-label">Artista</div>
+      <input type="text" id="input-artist" placeholder="Taylor Swift" />
+    </div>
+    <div>
+      <div class="input-label" id="name-label">Álbum</div>
+      <input type="text" id="input-name" placeholder="folklore" />
+    </div>
+  </div>
+
+  <!-- References (album only) -->
+  <div id="ref-section">
+    <button class="ref-toggle" onclick="toggleRef()">▼ Ver mis referencias</button>
+    <div class="ref-list hidden" id="ref-list">
+      <div class="ref-row"><span>🌲</span><div><div class="ref-name">folklore</div><div class="ref-artist">Taylor Swift</div></div><span class="ref-rating" style="color:#10b981">100</span></div>
+      <div class="ref-row"><span>🌹</span><div><div class="ref-name">EL MAL QUERER</div><div class="ref-artist">ROSALÍA</div></div><span class="ref-rating" style="color:#10b981">100</span></div>
+      <div class="ref-row"><span>🍂</span><div><div class="ref-name">evermore</div><div class="ref-artist">Taylor Swift</div></div><span class="ref-rating" style="color:#10b981">90</span></div>
+      <div class="ref-row"><span>🎃</span><div><div class="ref-name">Punisher</div><div class="ref-artist">Phoebe Bridgers</div></div><span class="ref-rating" style="color:#84cc16">86</span></div>
+      <div class="ref-row"><span>🍒</span><div><div class="ref-name">Short n' Sweet</div><div class="ref-artist">Sabrina Carpenter</div></div><span class="ref-rating" style="color:#84cc16">85</span></div>
+      <div class="ref-row"><span>💜</span><div><div class="ref-name">GUTS</div><div class="ref-artist">Olivia Rodrigo</div></div><span class="ref-rating" style="color:#84cc16">80</span></div>
+      <div class="ref-row"><span>🏍️</span><div><div class="ref-name">MOTOMAMI</div><div class="ref-artist">ROSALÍA</div></div><span class="ref-rating" style="color:#ef4444">45</span></div>
+    </div>
+  </div>
+
+  <div class="axes" id="axes-container"></div>
+  <div class="result hidden" id="result"></div>
+  <div class="footer" id="footer"></div>
+
+</div>
+
+<script>
+const ALBUM_AXES = [
+  { id:"cohesion", label:"Cohesión", weight:0.30, desc:"¿El disco tiene una voz propia o es una colección de canciones sin hilo?",
+    opts:[{s:10,t:"Es una obra completa. Cada canción existe por el disco, no al revés."},{s:8,t:"Tiene identidad clara, aunque alguna canción sobra o desentona."},{s:6,t:"Hay un concepto intuido pero no desarrollado del todo."},{s:4,t:"Canciones sueltas. El orden da igual. Falta hilo."},{s:2,t:"No hay concepto. Es un producto, no un disco."}]},
+  { id:"replay", label:"Replay", weight:0.25, desc:"¿Hay canciones a las que vuelves activamente, no solo en shuffle?",
+    opts:[{s:10,t:"3+ canciones que busco expresamente. Están en mi rotación."},{s:8,t:"1-2 canciones que pongo con intención. El resto, en shuffle."},{s:6,t:"Ninguna en concreto, pero el disco de fondo sí."},{s:4,t:"Lo he escuchado entero una vez y no he vuelto."},{s:2,t:"No termino las canciones. Skip frecuente."}]},
+  { id:"production", label:"Producción", weight:0.15, desc:"¿La producción sirve al concepto o es decorativa / genérica?",
+    opts:[{s:10,t:"Producción inseparable del mensaje. Sin ella, no es lo mismo."},{s:8,t:"Buena producción, refuerza el concepto claramente."},{s:6,t:"Correcta. No molesta pero tampoco suma."},{s:4,t:"Genérica o desconectada del concepto."},{s:2,t:"Activamente me saca del disco. Mal envejecida o forzada."}]},
+  { id:"impact", label:"Impacto emocional", weight:0.30, desc:"¿Te llegó algo, aunque sea una vez?",
+    opts:[{s:10,t:"Me marcó. Hay un momento que no olvido. Algo cambió."},{s:8,t:"Me removió en varios momentos. Me quedé pensando."},{s:6,t:"Me gustó, lo disfruté, pero no me dejó huella real."},{s:4,t:"Pasó por encima. Entretenimiento sin más."},{s:2,t:"Indiferencia total. No me llegó nada."}]},
+];
+
+const SONG_AXES = [
+  { id:"hook", label:"Gancho", weight:0.30, desc:"¿Tiene algo que te vuelve a ella? ¿Hay un momento que se te queda?",
+    opts:[{s:10,t:"Llevo días con algo de esta canción en la cabeza. No puedo evitarlo."},{s:8,t:"Hay un momento — estribillo, verso, melodía — que busco activamente."},{s:6,t:"Me gusta mientras suena pero no me persigue."},{s:4,t:"Pasa sin pena ni gloria. No me deja nada."},{s:2,t:"Me aburre o me molesta mientras suena."}]},
+  { id:"lyrics", label:"Letra", weight:0.25, desc:"¿Dice algo o es relleno? ¿Hay una línea que te para?",
+    opts:[{s:10,t:"Hay al menos una línea que me ha hecho parar. Dice algo real."},{s:8,t:"Letra cuidada, coherente con el mood. Sin frases memorables pero sólida."},{s:6,t:"Correcta, funcional. No molesta pero tampoco suma."},{s:4,t:"Genérica. Podría ser de cualquier canción."},{s:2,t:"Mal escrita, vacía o activamente molesta."}]},
+  { id:"moment", label:"Momento", weight:0.20, desc:"¿Tiene un instante que te cambia — puente, giro, outro, cambio de ritmo?",
+    opts:[{s:10,t:"Hay un momento que lo cambia todo. Antes y después dentro de la canción."},{s:8,t:"Tiene un buen puente o giro que eleva la canción claramente."},{s:6,t:"Estructura predecible pero bien ejecutada. Sin sorpresas."},{s:4,t:"Plana. Intro-estribillo-estribillo. Sin tensión."},{s:2,t:"No hay estructura real. O la hay y decepciona."}]},
+  { id:"replay_song", label:"Replay inmediato", weight:0.25, desc:"¿La has puesto más de una vez seguida, o tienes ganas de hacerlo?",
+    opts:[{s:10,t:"La he puesto dos veces seguidas o más. O tengo ganas ahora mismo."},{s:8,t:"La pondría otra vez si alguien me la pusiera. Activamente la busco."},{s:6,t:"En shuffle sí. Buscarla expresamente, no."},{s:4,t:"Una escucha fue suficiente por ahora."},{s:2,t:"No la terminaría si empezara a sonar."}]},
+];
+
+const SCORE_COLORS = {10:"#10b981",8:"#84cc16",6:"#f59e0b",4:"#f97316",2:"#ef4444"};
+const getRatingColor = r => r>=90?"#10b981":r>=75?"#84cc16":r>=60?"#f59e0b":"#ef4444";
+const getAlbumLabel = r => r>=95?"Obra maestra":r>=88?"Favorito sólido":r>=80?"Muy bueno":r>=75?"Bueno — lo volvería a escuchar":r>=65?"Correcto, sin más":r>=50?"Flojo":"No es para ti";
+const getSongLabel = r => r>=92?"Canción del año":r>=82?"En rotación fija":r>=70?"Buena — shuffle sí":r>=58?"Correcta, sin más":r>=45?"Floja":"Skip";
+
+let mode = "album";
+let scores = {};
+let refOpen = false;
+
+function switchMode(m) {
+  mode = m;
+  scores = {};
+  document.getElementById("btn-album").classList.toggle("active", m==="album");
+  document.getElementById("btn-song").classList.toggle("active", m==="song");
+  document.getElementById("name-label").textContent = m==="album" ? "Álbum" : "Canción";
+  document.getElementById("input-name").placeholder = m==="album" ? "folklore" : "Savior Complex";
+  document.getElementById("input-artist").placeholder = m==="album" ? "Taylor Swift" : "Phoebe Bridgers";
+  document.getElementById("ref-section").style.display = m==="album" ? "block" : "none";
+  render();
+}
+
+function toggleRef() {
+  refOpen = !refOpen;
+  const list = document.getElementById("ref-list");
+  const btn = document.querySelector(".ref-toggle");
+  list.classList.toggle("hidden", !refOpen);
+  btn.textContent = refOpen ? "▲ Ocultar referencias" : "▼ Ver mis referencias";
+}
+
+function setScore(axId, score) {
+  scores[axId] = score;
+  render();
+}
+
+function reset() {
+  scores = {};
+  document.getElementById("input-artist").value = "";
+  document.getElementById("input-name").value = "";
+  render();
+}
+
+function render() {
+  const axes = mode === "album" ? ALBUM_AXES : SONG_AXES;
+  const container = document.getElementById("axes-container");
+  const resultEl = document.getElementById("result");
+  const footerEl = document.getElementById("footer");
+
+  // Render axes
+  container.innerHTML = axes.map((ax, i) => {
+    const scored = scores[ax.id];
+    return `
+      <div>
+        <div class="axis-header">
+          <div class="axis-meta">
+            <span class="axis-num">${String(i+1).padStart(2,"0")} · ${Math.round(ax.weight*100)}%</span>
+            <span class="axis-title">${ax.label}</span>
+            ${scored != null ? `<span class="axis-score-badge" style="margin-left:auto;color:${SCORE_COLORS[scored]}">${scored}/10</span>` : ""}
+          </div>
+          <div class="axis-desc">${ax.desc}</div>
+        </div>
+        <div class="options">
+          ${ax.opts.map(o => `
+            <div class="option ${scored===o.s?"selected":""}" style="border-color:${scored===o.s?SCORE_COLORS[o.s]:"#2a2418"}" onclick="setScore('${ax.id}',${o.s})">
+              <span class="opt-score" style="color:${scored===o.s?SCORE_COLORS[o.s]:"#4a3f30"}">${o.s}</span>
+              <span class="opt-text">${o.t}</span>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  // Check all answered
+  const allAnswered = axes.every(ax => scores[ax.id] != null);
+  if (!allAnswered) {
+    resultEl.classList.add("hidden");
+    footerEl.textContent = "";
+    return;
+  }
+
+  const finalRating = Math.round(axes.reduce((acc,ax) => acc + scores[ax.id]*ax.weight*10, 0));
+  const color = getRatingColor(finalRating);
+  const label = mode==="album" ? getAlbumLabel(finalRating) : getSongLabel(finalRating);
+  const threshold = mode==="album" ? 75 : 70;
+  const passes = finalRating >= threshold;
+  const thresholdText = mode==="album"
+    ? (passes ? "✓ Lo añadirías a Spotify" : "✗ Por debajo de tu umbral de replay")
+    : (passes ? "✓ En tu playlist de shuffle" : "✗ No pasa el corte");
+
+  const artist = document.getElementById("input-artist").value;
+  const name = document.getElementById("input-name").value;
+  const titleLine = artist && name ? `${artist} — ${name}` : (mode==="album" ? "Tu rating de disco" : "Tu rating de canción");
+
+  const breakdownCols = axes.length;
+  const breakdownHTML = axes.map(ax => `
+    <div class="breakdown-item">
+      <div class="breakdown-name">${ax.label.split(" ")[0]}</div>
+      <div class="breakdown-val" style="color:${SCORE_COLORS[scores[ax.id]]}">${scores[ax.id]}</div>
+    </div>
+  `).join("");
+
+  resultEl.innerHTML = `
+    <div class="result-label">${titleLine}</div>
+    <div class="result-number" style="color:${color}">${finalRating}</div>
+    <div class="result-text">${label}</div>
+    <div class="result-threshold" style="color:${passes?"#4a7c59":"#7c4a4a"}">${thresholdText}</div>
+    <div class="breakdown" style="grid-template-columns:repeat(${breakdownCols},1fr)">${breakdownHTML}</div>
+    <button class="reset-btn" onclick="reset()">${mode==="album"?"Nuevo álbum":"Nueva canción"}</button>
+  `;
+  resultEl.style.borderColor = color + "44";
+  resultEl.classList.remove("hidden");
+
+  footerEl.innerHTML = mode==="album"
+    ? "Pesos: Cohesión 30% · Replay 25%<br>Producción 15% · Impacto 30%"
+    : "Pesos: Gancho 30% · Letra 25%<br>Momento 20% · Replay 25%";
+
+  resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// Init
+render();
+</script>
+</body>
+</html>
