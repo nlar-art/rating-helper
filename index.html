@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Rating Helper" />
   <title>Rating Helper</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,8 +13,8 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-tap-highlight-color: transparent; }
     body {
-      background: #0f0d0a;
-      color: #e8e0d4;
+      background: #faf8f4;
+      color: #1c1712;
       font-family: 'Cormorant Garamond', Georgia, serif;
       min-height: 100vh;
       padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
@@ -22,61 +22,61 @@
     .container { max-width: 640px; margin: 0 auto; padding: 32px 20px 60px; }
 
     /* Mode toggle */
-    .mode-toggle { display: flex; border: 1px solid #2a2418; border-radius: 8px; overflow: hidden; width: fit-content; margin-bottom: 28px; }
-    .mode-btn { padding: 10px 24px; border: none; background: transparent; color: #6b5d4a; font-size: 13px; letter-spacing: 1px; cursor: pointer; font-family: 'DM Mono', monospace; font-weight: 300; transition: all 0.15s; }
-    .mode-btn.active { background: #c9a96e; color: #0f0d0a; font-weight: 500; }
+    .mode-toggle { display: flex; border: 1px solid #d6cfc4; border-radius: 8px; overflow: hidden; width: fit-content; margin-bottom: 28px; }
+    .mode-btn { padding: 10px 24px; border: none; background: transparent; color: #9c8e7e; font-size: 13px; letter-spacing: 1px; cursor: pointer; font-family: 'DM Mono', monospace; font-weight: 300; transition: all 0.15s; }
+    .mode-btn.active { background: #8b6f47; color: #faf8f4; font-weight: 500; }
 
     /* Header */
-    .header { margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid #2a2418; }
-    .header-label { font-size: 10px; letter-spacing: 4px; color: #6b5d4a; text-transform: uppercase; font-family: 'DM Mono', monospace; margin-bottom: 10px; }
-    .header h1 { font-family: 'Instrument Serif', serif; font-size: 38px; font-weight: 400; font-style: italic; color: #f0e8da; letter-spacing: -0.5px; line-height: 1; margin-bottom: 6px; }
-    .header p { font-size: 14px; color: #6b5d4a; font-style: italic; }
+    .header { margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid #e0d8cc; }
+    .header-label { font-size: 10px; letter-spacing: 4px; color: #9c8e7e; text-transform: uppercase; font-family: 'DM Mono', monospace; margin-bottom: 10px; }
+    .header h1 { font-family: 'Instrument Serif', serif; font-size: 38px; font-weight: 400; font-style: italic; color: #1c1712; letter-spacing: -0.5px; line-height: 1; margin-bottom: 6px; }
+    .header p { font-size: 15px; color: #9c8e7e; font-style: italic; }
 
     /* Inputs */
     .inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
-    .input-label { font-size: 10px; letter-spacing: 3px; color: #6b5d4a; text-transform: uppercase; font-family: 'DM Mono', monospace; margin-bottom: 8px; }
-    input[type="text"] { width: 100%; background: #1a1612; border: 1px solid #2a2418; border-radius: 6px; padding: 10px 14px; color: #e8e0d4; font-size: 15px; font-family: 'Cormorant Garamond', serif; outline: none; -webkit-appearance: none; }
-    input[type="text"]:focus { border-color: #c9a96e; }
+    .input-label { font-size: 10px; letter-spacing: 3px; color: #9c8e7e; text-transform: uppercase; font-family: 'DM Mono', monospace; margin-bottom: 8px; }
+    input[type="text"] { width: 100%; background: #fff; border: 1px solid #d6cfc4; border-radius: 6px; padding: 10px 14px; color: #1c1712; font-size: 16px; font-family: 'Cormorant Garamond', serif; outline: none; -webkit-appearance: none; }
+    input[type="text"]:focus { border-color: #8b6f47; }
 
     /* References */
-    .ref-toggle { background: none; border: 1px solid #2a2418; border-radius: 6px; padding: 8px 16px; color: #6b5d4a; font-size: 11px; letter-spacing: 2px; cursor: pointer; font-family: 'DM Mono', monospace; text-transform: uppercase; margin-bottom: 24px; }
-    .ref-list { border: 1px solid #2a2418; border-radius: 8px; overflow: hidden; margin-bottom: 24px; }
-    .ref-row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: #13110e; border-bottom: 1px solid #1f1c18; }
+    .ref-toggle { background: none; border: 1px solid #d6cfc4; border-radius: 6px; padding: 8px 16px; color: #9c8e7e; font-size: 11px; letter-spacing: 2px; cursor: pointer; font-family: 'DM Mono', monospace; text-transform: uppercase; margin-bottom: 24px; }
+    .ref-list { border: 1px solid #d6cfc4; border-radius: 8px; overflow: hidden; margin-bottom: 24px; }
+    .ref-row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: #fff; border-bottom: 1px solid #ede8e0; }
     .ref-row:last-child { border-bottom: none; }
-    .ref-name { font-size: 13px; color: #e8e0d4; }
-    .ref-artist { font-size: 11px; color: #6b5d4a; font-style: italic; margin-top: 2px; }
+    .ref-name { font-size: 14px; color: #1c1712; }
+    .ref-artist { font-size: 12px; color: #9c8e7e; font-style: italic; margin-top: 2px; }
     .ref-rating { font-family: 'DM Mono', monospace; font-size: 18px; margin-left: auto; }
 
     /* Axes */
     .axes { display: flex; flex-direction: column; gap: 32px; }
     .axis-header { margin-bottom: 12px; }
     .axis-meta { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
-    .axis-num { font-family: 'DM Mono', monospace; font-size: 10px; color: #4a3f30; letter-spacing: 2px; }
-    .axis-title { font-family: 'Instrument Serif', serif; font-size: 22px; font-weight: 400; color: #f0e8da; }
-    .axis-score-badge { margin-left: auto; font-family: 'DM Mono', monospace; font-size: 14px; }
-    .axis-desc { font-size: 13px; color: #6b5d4a; font-style: italic; line-height: 1.5; }
+    .axis-num { font-family: 'DM Mono', monospace; font-size: 10px; color: #b8ad9e; letter-spacing: 2px; }
+    .axis-title { font-family: 'Instrument Serif', serif; font-size: 24px; font-weight: 400; color: #1c1712; }
+    .axis-score-badge { margin-left: auto; font-family: 'DM Mono', monospace; font-size: 15px; }
+    .axis-desc { font-size: 14px; color: #9c8e7e; font-style: italic; line-height: 1.5; }
     .options { display: flex; flex-direction: column; gap: 6px; }
-    .option { display: flex; align-items: center; gap: 14px; padding: 13px 16px; border-radius: 8px; border: 1px solid #2a2418; background: transparent; cursor: pointer; transition: all 0.15s; -webkit-tap-highlight-color: transparent; }
-    .option.selected { background: #1a1612; }
+    .option { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 8px; border: 1px solid #e0d8cc; background: #fff; cursor: pointer; transition: all 0.15s; -webkit-tap-highlight-color: transparent; }
+    .option.selected { background: #fdf6ec; }
     .option:active { opacity: 0.8; }
-    .opt-score { font-family: 'DM Mono', monospace; font-size: 13px; min-width: 24px; color: #4a3f30; font-weight: 300; }
+    .opt-score { font-family: 'DM Mono', monospace; font-size: 14px; min-width: 24px; color: #b8ad9e; font-weight: 300; }
     .option.selected .opt-score { font-weight: 500; }
-    .opt-text { font-size: 13px; color: #8a7a68; line-height: 1.4; text-align: left; }
-    .option.selected .opt-text { color: #e8e0d4; font-style: italic; }
+    .opt-text { font-size: 14px; color: #6b5e52; line-height: 1.4; text-align: left; }
+    .option.selected .opt-text { color: #1c1712; font-style: italic; }
 
     /* Result */
-    .result { margin-top: 48px; padding: 32px 24px; border-radius: 12px; background: #13110e; text-align: center; }
-    .result-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 3px; color: #6b5d4a; text-transform: uppercase; margin-bottom: 16px; }
+    .result { margin-top: 48px; padding: 32px 24px; border-radius: 12px; background: #fff; border: 1px solid #e0d8cc; text-align: center; }
+    .result-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 3px; color: #9c8e7e; text-transform: uppercase; margin-bottom: 16px; }
     .result-number { font-family: 'Instrument Serif', serif; font-size: 96px; font-weight: 400; line-height: 1; margin-bottom: 12px; }
-    .result-text { font-size: 16px; color: #c9a96e; font-style: italic; margin-bottom: 12px; }
-    .result-threshold { font-size: 12px; font-family: 'DM Mono', monospace; letter-spacing: 1px; margin-bottom: 28px; }
+    .result-text { font-size: 17px; color: #8b6f47; font-style: italic; margin-bottom: 12px; }
+    .result-threshold { font-size: 13px; font-family: 'DM Mono', monospace; letter-spacing: 1px; margin-bottom: 28px; }
     .breakdown { display: grid; gap: 8px; margin-bottom: 28px; }
-    .breakdown-item { background: #0f0d0a; border-radius: 6px; padding: 10px 8px; }
-    .breakdown-name { font-size: 9px; letter-spacing: 2px; color: #4a3f30; text-transform: uppercase; font-family: 'DM Mono', monospace; margin-bottom: 4px; }
+    .breakdown-item { background: #faf8f4; border: 1px solid #e0d8cc; border-radius: 6px; padding: 10px 8px; }
+    .breakdown-name { font-size: 9px; letter-spacing: 2px; color: #b8ad9e; text-transform: uppercase; font-family: 'DM Mono', monospace; margin-bottom: 4px; }
     .breakdown-val { font-size: 20px; font-family: 'DM Mono', monospace; }
-    .reset-btn { background: none; border: 1px solid #2a2418; border-radius: 6px; padding: 12px 28px; color: #6b5d4a; font-size: 11px; letter-spacing: 2px; cursor: pointer; font-family: 'DM Mono', monospace; text-transform: uppercase; }
+    .reset-btn { background: none; border: 1px solid #d6cfc4; border-radius: 6px; padding: 12px 28px; color: #9c8e7e; font-size: 11px; letter-spacing: 2px; cursor: pointer; font-family: 'DM Mono', monospace; text-transform: uppercase; }
 
-    .footer { margin-top: 40px; font-size: 10px; color: #2a2418; letter-spacing: 2px; text-transform: uppercase; text-align: center; font-family: 'DM Mono', monospace; line-height: 1.6; }
+    .footer { margin-top: 40px; font-size: 10px; color: #c8c0b4; letter-spacing: 2px; text-transform: uppercase; text-align: center; font-family: 'DM Mono', monospace; line-height: 1.6; }
     .hidden { display: none; }
   </style>
 </head>
